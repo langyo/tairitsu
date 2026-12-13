@@ -58,6 +58,40 @@ interface performance {
     clear-measures: func(measure-name: option<string>);
 }
 
+interface worklet-performance {
+    /// Opaque handle to a host-side `WorkletPerformance` instance.
+    type worklet-performance-handle = u64;
+
+    /// `now()` operation.
+    now: func(self: worklet-performance-handle) -> f64;
+}
+
+interface audio-worklet-global-scope {
+    /// Opaque handle to a host-side `AudioWorkletGlobalScope` instance.
+    type audio-worklet-global-scope-handle = u64;
+
+    /// `performance` attribute — getter.
+    get-performance: func(self: audio-worklet-global-scope-handle) -> u64;
+
+    /// `registerProcessor()` operation.
+    register-processor: func(self: audio-worklet-global-scope-handle, name: string, processor-ctor: u64);
+
+    /// `currentFrame` attribute — getter.
+    get-current-frame: func(self: audio-worklet-global-scope-handle) -> u64;
+
+    /// `currentTime` attribute — getter.
+    get-current-time: func(self: audio-worklet-global-scope-handle) -> f64;
+
+    /// `sampleRate` attribute — getter.
+    get-sample-rate: func(self: audio-worklet-global-scope-handle) -> f32;
+
+    /// `renderQuantumSize` attribute — getter.
+    get-render-quantum-size: func(self: audio-worklet-global-scope-handle) -> u32;
+
+    /// `port` attribute — getter.
+    get-port: func(self: audio-worklet-global-scope-handle) -> u64;
+}
+
 interface performance-navigation-timing {
     /// Opaque handle to a host-side `PerformanceNavigationTiming` instance.
     type performance-navigation-timing-handle = u64;
@@ -99,7 +133,7 @@ interface performance-navigation-timing {
     get-not-restored-reasons: func(self: performance-navigation-timing-handle) -> option<u64>;
 
     /// `confidence` attribute — getter.
-    get-confidence: func(self: performance-navigation-timing-handle) -> u64;
+    get-confidence: func(self: performance-navigation-timing-handle) -> option<u64>;
 
     /// `toJSON()` operation.
     to-json: func(self: performance-navigation-timing-handle) -> u64;
@@ -207,9 +241,6 @@ interface performance-navigation {
 interface performance-entry {
     /// Opaque handle to a host-side `PerformanceEntry` instance.
     type performance-entry-handle = u64;
-
-    /// `id` attribute — getter.
-    get-id: func(self: performance-entry-handle) -> u64;
 
     /// `name` attribute — getter.
     get-name: func(self: performance-entry-handle) -> string;
@@ -322,11 +353,11 @@ interface performance-resource-timing {
     /// `workerCacheLookupStart` attribute — getter.
     get-worker-cache-lookup-start: func(self: performance-resource-timing-handle) -> f64;
 
-    /// `workerMatchedRouterSource` attribute — getter.
-    get-worker-matched-router-source: func(self: performance-resource-timing-handle) -> string;
+    /// `workerMatchedSourceType` attribute — getter.
+    get-worker-matched-source-type: func(self: performance-resource-timing-handle) -> string;
 
-    /// `workerFinalRouterSource` attribute — getter.
-    get-worker-final-router-source: func(self: performance-resource-timing-handle) -> string;
+    /// `workerFinalSourceType` attribute — getter.
+    get-worker-final-source-type: func(self: performance-resource-timing-handle) -> string;
 
     /// `transferSize` attribute — getter.
     get-transfer-size: func(self: performance-resource-timing-handle) -> u64;
